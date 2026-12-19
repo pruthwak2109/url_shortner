@@ -450,3 +450,102 @@ footer {
         flex-wrap: wrap;
     }
 }
+
+.link-card {
+    background: #f8f9fc;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 10px;
+    border: 1px solid #e5e7eb;
+}
+
+.link-card h4 {
+    margin-bottom: 8px;
+    color: #202b50;
+}
+
+.link-card p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+}
+
+.link-card a {
+    color: #6254c7;
+    overflow-wrap: anywhere;
+}
+
+.delete-btn {
+    margin-top: 10px;
+    padding: 8px 15px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+/* Improved URL Cards */
+
+#linksList {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+#linksList .link-card {
+    background: #f8f9fc;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: 0.2s ease;
+}
+
+#linksList .link-card:hover {
+    border-color: #b8b2df;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+#linksList .link-card h4 {
+    color: #202b50;
+    font-size: 17px;
+    margin: 0;
+}
+
+#linksList .link-card p {
+    margin: 0;
+    color: #687386;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+#linksList .link-card a {
+    color: #6254c7;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    text-decoration: none;
+}
+
+#linksList .link-card a:hover {
+    text-decoration: underline;
+}
+
+#linksList .link-card .delete-btn {
+    align-self: flex-start;
+    margin-top: 5px;
+    padding: 8px 16px;
+    background: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+#linksList .link-card .delete-btn:hover {
+    background: #bb2d3b;
+}
