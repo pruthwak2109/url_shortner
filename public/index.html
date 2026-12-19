@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LinkShort | Link Management Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            <span>∞</span> LinkShort
+        </div>
+
+        <nav>
+            <a href="#" class="active">Dashboard</a>
+            <a href="#create">Create Link</a>
+            <a href="#links">My Links</a>
+        </nav>
+
+        <div class="profile">
+            <span class="profile-icon">U</span>
+            <span>My Workspace</span>
+        </div>
+
+    </header>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard">
+
+        <!-- PAGE HEADING -->
+        <section class="welcome">
+
+            <h1>Link Management Dashboard</h1>
+
+            <p>
+                Transform long URLs into powerful, trackable short links with advanced analytics.
+            </p>
+
+        </section>
+
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats-container">
+
+            <div class="stat-card">
+                <span class="stat-icon">🔗</span>
+                <h2 id="totalLinks">0</h2>
+                <p>Total Links</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📈</span>
+                <h2 id="totalClicks">0</h2>
+                <p>Total Clicks</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">📊</span>
+                <h2 id="recentLinks">0</h2>
+                <p>Recently Created</p>
+            </div>
+
+            <div class="stat-card">
+                <span class="stat-icon">⚡</span>
+                <h2 id="activeLinks">0</h2>
+                <p>Active Links</p>
+            </div>
+
+        </section>
+
+
+        <!-- MAIN CONTENT -->
+        <section class="content-container">
+
+
+            <!-- CREATE SHORT LINK -->
+            <div class="create-section" id="create">
+
+                <div class="section-header create-header">
+                    <h2>Create Short Link</h2>
+                    <p>Transform your long URLs instantly.</p>
+                </div>
+
+                <div class="create-card">
+
+                    <h3>🔗 Shorten Your URL</h3>
+
+                    <p class="description">
+                        Transform long URLs into powerful, trackable links.
+                    </p>
+
+                    <form id="shortenForm">
+
+                        <label for="originalUrl">
+                            Original URL *
+                        </label>
+
+                        <input type="url" id="originalUrl" placeholder="https://example.com/your-long-url" required>
+
+                        <div class="advanced-options">
+                            <span>⚙ Advanced Options</span>
+                        </div>
+
+                        <button type="submit" id="shortenBtn">
+                            ✨ Shorten URL
+                        </button>
+
+                    </form>
+
+
+                    <!-- GENERATED SHORT URL -->
+                    <div id="resultCard" class="result-card hidden">
+
+                        <h3>Your Short URL is Ready!</h3>
+
+                        <div class="result-link">
+                            <a id="shortUrl" href="#" target="_blank"></a>
+
+                            <button type="button" id="copyBtn">
+                                Copy
+                            </button>
+                        </div>
+
+                    </div>
+
+                    <p id="message"></p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- YOUR LINKS -->
+            <div class="links-section" id="links">
+
+                <div class="section-header links-header">
+                    <h2>Your Links</h2>
+                    <p>Manage and track your shortened URLs.</p>
+                </div>
+
+                <div class="links-content">
+
+                    <div class="links-top">
+                        <h3>Your Links (<span id="linkCount">0</span>)</h3>
+                        <span id="filterLabel">All Links</span>
+                    </div>
+
+                    <div id="linksList" class="links-list">
+
+                        <div class="empty-state">
+                            <span>🔗</span>
+                            <h3>No links created yet</h3>
+                            <p>
+                                Your shortened URLs will appear here.
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 LinkShort. Made with ♥</p>
+        </footer>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
