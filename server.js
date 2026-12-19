@@ -1,3 +1,4 @@
+const cors = require('cors');
 const express = require('express');
 const crypto = require('crypto');
 const mongoose = require('mongoose');
@@ -6,9 +7,11 @@ require('dotenv').config();
 const URLModel = require('./models/URL');
 
 const app = express();
+app.set('trust proxy', true);
 const PORT = process.env.PORT || 3000;
 
 // Middleware to read JSON request data
+app.use(cors());
 app.use(express.json());
 app.use(express.static('public'));
 
@@ -25,7 +28,7 @@ function isValidURL(url) {
 
 // Home route
 app.get('/', (req, res) => {
-    res.send('Welcome to URL Shortener!');
+    res.sendFile(__dirname + '/public/index.html');
 });
 
 
@@ -56,7 +59,7 @@ app.post('/shorten', async(req, res) => {
 
         res.status(201).json({
             message: 'Short URL created successfully',
-            shortUrl: `http://localhost:${PORT}/${newURL.shortCode}`,
+            shortUrl: `${req.protocol}://${req.get('host')}/${newURL.shortCode}`,
             originalUrl: newURL.url,
             shortCode: newURL.shortCode
         });
@@ -70,7 +73,21 @@ app.post('/shorten', async(req, res) => {
     }
 });
 
+// Get all shortened URLs
+app.get('/urls', async(req, res) => {
+    try {
+        const urls = await URLModel.find().sort({ createdAt: -1 });
 
+        res.status(200).json(urls);
+
+    } catch (error) {
+        console.error('Get All URLs Error:', error);
+
+        res.status(500).json({
+            error: 'Server error'
+        });
+    }
+});
 // 2. Retrieve Original URL (GET)
 app.get('/shorten/:shortCode', async(req, res) => {
 
